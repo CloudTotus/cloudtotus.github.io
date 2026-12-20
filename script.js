@@ -1,197 +1,266 @@
-/* =========================================================
-   CloudTotus Modern interactions
-   NOTE: Form submission (reCAPTCHA v3 + n8n webhook) behavior
-   is preserved exactly from the original site.
-   ========================================================= */
+/* CloudTotus preview interactions.
+   The contact form submission (reCAPTCHA v3, then GET to the n8n webhook)
+   works exactly as on the current site. */
 
-/* ---------- Mobile menu toggle ---------- */
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('.nav-menu');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-navToggle.addEventListener('click', () => {
-  const open = navMenu.classList.toggle('active');
-  navToggle.classList.toggle('active', open);
-  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
+/* ---------- Before / after compare ---------- */
+(() => {
+  const root = document.querySelector('[data-compare]');
+  if (!root) return;
+  const stage = root.querySelector('[data-stage]');
+  const range = root.querySelector('input[type="range"]');
 
-// Close mobile menu when a link is clicked
-document.querySelectorAll('.nav-menu a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navMenu.classList.remove('active');
-    navToggle.classList.remove('active');
-    navToggle.setAttribute('aria-expanded', 'false');
+  const set = (v) => {
+    const value = Math.max(0, Math.min(100, v));
+    range.value = Math.round(value);
+    stage.style.setProperty('--cut', value + '%');
+  };
+  range.addEventListener('input', () => set(+range.value));
+
+  const fromPointer = (e) => {
+    const r = stage.getBoundingClientRect();
+    set(((e.clientX - r.left) / r.width) * 100);
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    stage.setPointerCapture(e.pointerId);
+    fromPointer(e);
+    intro.stop();
   });
-});
-
-/* ---------- Smooth scroll for in-page anchors ---------- */
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href === '#' || href === '#top') {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
-      const offset = 72; // navbar height
-      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+  stage.addEventListener('pointermove', (e) => {
+    if (stage.hasPointerCapture(e.pointerId)) fromPointer(e);
   });
-});
 
-/* ---------- Navbar background on scroll ---------- */
-const navbar = document.getElementById('navbar');
-const backToTop = document.getElementById('back-to-top');
+  // One short sweep on first view so people see it moves. Stops on any input.
+  const intro = {
+    frame: 0,
+    stop() { cancelAnimationFrame(this.frame); this.frame = 0; },
+    run() {
+      if (reduced) return;
+      const keys = [50, 22, 78, 50];
+      const each = 650;
+      const start = performance.now();
+      const ease = (t) => t * t * (3 - 2 * t);
+      const tick = (now) => {
+        const t = (now - start) / each;
+        const i = Math.floor(t);
+        if (i >= keys.length - 1) { set(50); this.frame = 0; return; }
+        set(keys[i] + (keys[i + 1] - keys[i]) * ease(t - i));
+        this.frame = requestAnimationFrame(tick);
+      };
+      this.frame = requestAnimationFrame(tick);
+    }
+  };
+  range.addEventListener('pointerdown', () => intro.stop());
+  range.addEventListener('keydown', () => intro.stop());
 
-function onScroll() {
-  const y = window.scrollY;
-  navbar.classList.toggle('scrolled', y > 40);
-  backToTop.classList.toggle('visible', y > 320);
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* ---------- Back to top ---------- */
-backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-/* ---------- Scroll reveal (IntersectionObserver) ---------- */
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
+    if (entries[0].isIntersecting) { setTimeout(() => intro.run(), 500); io.disconnect(); }
+  }, { threshold: 0.5 });
+  io.observe(stage);
+  set(50);
+})();
+
+/* ---------- Topics: problem links and form chips ---------- */
+const topicNames = { devops: 'DevOps', cloud: 'Cloud Infrastructure', cost: 'Cost Management', ai: 'AI Services' };
+(() => {
+  const chips = [...document.querySelectorAll('.topic[data-topic]')];
+  const msg = document.getElementById('message');
+  if (!chips.length || !msg) return;
+
+  function writeTopics() {
+    const chosen = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => topicNames[c.dataset.topic]);
+    const rest = msg.value.replace(/^Topic: .*\n*/, '');
+    msg.value = chosen.length ? 'Topic: ' + chosen.join(', ') + '\n' + rest : rest;
+  }
+  chips.forEach((c) => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+    writeTopics();
+  }));
+
+  // "Start with the problem you have" links select the matching chip.
+  document.querySelectorAll('.problem[data-topic]').forEach((link) => link.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === link.dataset.topic)));
+    writeTopics();
+    setTimeout(() => msg.focus({ preventScroll: true }), 600);
+  }));
+})();
+
+/* ---------- Two-step form ---------- */
+const form = document.getElementById('contact-form');
+const steps = [...form.querySelectorAll('fieldset.step')];
+const stepLabel = form.querySelector('[data-step-label]');
+const stepFill = form.querySelector('[data-step-fill]');
+const errorBox = form.querySelector('[data-error]');
+
+function checkStep(step) {
+  const fields = [...step.querySelectorAll('input, select, textarea')];
+  let first = null;
+  fields.forEach((f) => {
+    const ok = f.checkValidity();
+    f.setAttribute('aria-invalid', String(!ok));
+    if (!ok && !first) first = f;
+  });
+  if (first) { first.reportValidity(); first.focus(); return false; }
+  return true;
+}
+function goTo(n) {
+  steps.forEach((s, i) => { s.hidden = i !== n; });
+  steps[n].classList.remove('step-in'); void steps[n].offsetWidth; steps[n].classList.add('step-in');
+  stepLabel.textContent = 'Step ' + (n + 1) + ' of 2';
+  stepFill.style.width = n ? '100%' : '50%';
+  steps[n].querySelector('input, textarea').focus({ preventScroll: true });
+  form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}
+form.querySelector('[data-next]').addEventListener('click', () => { if (checkStep(steps[0])) goTo(1); });
+form.querySelector('[data-back]').addEventListener('click', () => goTo(0));
+form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false'); });
+form.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    e.preventDefault();
+    if (!steps[0].hidden) form.querySelector('[data-next]').click(); else submitForm();
+  }
+});
+
+/* ---------- Sticky phone CTA ---------- */
+(() => {
+  const cta = document.querySelector('[data-sticky-cta]');
+  const hero = document.querySelector('.opening');
+  const contact = document.getElementById('contact');
+  if (!cta || !('IntersectionObserver' in window)) return;
+  let heroVisible = true, contactVisible = false;
+  const update = () => cta.classList.toggle('show', !heroVisible && !contactVisible);
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(contact);
+})();
+
+/* ---------- What we do: scroll story ---------- */
+function playDemo(root) {
+  const demo = root && root.querySelector('.demo');
+  if (!demo) return;
+  demo.classList.remove('play');
+  void demo.offsetWidth;
+  demo.classList.add('play');
+  const typer = demo.querySelector('[data-type]');
+  if (typer) {
+    clearInterval(typer._t);
+    const full = typer.dataset.type;
+    if (reduced) { typer.textContent = full; return; }
+    typer.textContent = '';
+    let n = 0;
+    setTimeout(() => {
+      typer._t = setInterval(() => {
+        n += 2;
+        typer.textContent = full.slice(0, n);
+        if (n >= full.length) clearInterval(typer._t);
+      }, 28);
+    }, 700);
+  }
+}
+
+(() => {
+  const story = document.querySelector('[data-story]');
+  if (!story) return;
+  const pin = story.querySelector('.story-pin');
+  const steps = [...story.querySelectorAll('.story-step')];
+  const names = [...story.querySelectorAll('.story-name')];
+  const demosEl = [...story.querySelectorAll('.story-demo')];
+  const dots = [...story.querySelectorAll('.story-dots li')];
+  const wide = matchMedia('(min-width: 961px)');
+  let current = -1, frame = 0, played = false;
+
+  function show(i) {
+    if (i === current) return;
+    current = i;
+    [names, demosEl, dots].forEach((list) => list.forEach((el, j) => el.toggleAttribute('data-on', i === j)));
+    steps.forEach((el, j) => {
+      el.toggleAttribute('data-on', i === j);
+      el.toggleAttribute('data-past', j < i);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach((el) => io.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('in'));
-}
+    playDemo(demosEl[i]);
+  }
+  // Progress through the pinned stretch picks the service: four equal parts.
+  function update() {
+    frame = 0;
+    if (!wide.matches) return;
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const r = story.getBoundingClientRect();
+    if (!played && r.top > innerHeight) return;
+    played = true;
+    const travel = r.height - pin.offsetHeight;
+    const p = travel > 0 ? Math.min(1, Math.max(0, (top - r.top) / travel)) : 0;
+    const raw = p * steps.length;
+    let next = Math.min(steps.length - 1, Math.floor(raw));
+    // Small dead band at each boundary so stopping on it doesn't flicker.
+    if (current >= 0 && Math.abs(raw - Math.round(raw)) < 0.06 && Math.abs(next - current) === 1) next = current;
+    show(next);
+  }
+  const measure = () => story.style.setProperty('--pin-h', pin.offsetHeight + 'px');
+  const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+  measure();
+  update();
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', () => { measure(); request(); });
+})();
 
-/* ---------- Privacy modal ---------- */
-const modal = document.getElementById('privacy-modal');
+// "Talk to us about X" uses the same behavior as the problem links.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-ask-topic]');
+  if (!a) return;
+  const link = document.querySelector('.problem[data-topic="' + a.dataset.askTopic + '"]');
+  if (link) { e.preventDefault(); link.click(); }
+});
 
-function showPrivacy() {
-  modal.classList.add('open');
-}
-function closePrivacy() {
-  modal.classList.remove('open');
-}
+/* ---------- Draw the process line and run the pipeline bars once ---------- */
+(() => {
+  const targets = [document.querySelector('[data-route]'), document.querySelector('.versus')].filter(Boolean);
+  if (!('IntersectionObserver' in window) || reduced) {
+    targets.forEach((t) => t.classList.add(t.matches('[data-route]') ? 'drawn' : 'in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.matches('[data-route]') ? 'drawn' : 'in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.4 });
+  targets.forEach((t) => io.observe(t));
+})();
+
+/* ---------- Privacy dialog ---------- */
+const privacy = document.getElementById('privacy-modal');
+function showPrivacy() { privacy.showModal(); }
+function closePrivacy() { privacy.close(); }
+privacy.addEventListener('click', (e) => { if (e.target === privacy) closePrivacy(); });
 window.showPrivacy = showPrivacy;
 window.closePrivacy = closePrivacy;
 
-window.addEventListener('click', (e) => {
-  if (e.target === modal) closePrivacy();
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closePrivacy();
-});
-
-/* ---------- Contact form submission (PRESERVED) ----------
-   Validates required fields natively, runs reCAPTCHA v3, then
-   submits the form (GET) to the n8n webhook same as before. */
+/* ---------- Contact form submission (unchanged behavior) ----------
+   Same as the current site: reCAPTCHA v3, then GET to the n8n webhook. */
 function submitForm() {
-  const form = document.getElementById('contact-form');
-
-  // Native HTML5 validation before invoking reCAPTCHA
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
+  if (!checkStep(steps[0])) { goTo(0); return; }
+  if (!checkStep(steps[1])) return;
+  const send = form.querySelector('[data-send]');
+  send.setAttribute('aria-busy', 'true');
+  send.textContent = 'Sending...';
+  errorBox.hidden = true;
+  const fail = () => {
+    send.removeAttribute('aria-busy');
+    send.textContent = 'Send message';
+    errorBox.textContent = 'We could not send your message. Check your connection and try again.';
+    errorBox.hidden = false;
+  };
+  if (typeof grecaptcha === 'undefined') { fail(); return; }
   grecaptcha.ready(function () {
     grecaptcha
       .execute('6LeBPdgrAAAAAGH4s-DRmxTmsozkCmHpmvVYsAQH', { action: 'submit' })
-      .then(function (token) {
-        form.submit();
-      });
+      .then(function () { form.submit(); }, fail);
   });
 }
 window.submitForm = submitForm;
 
-// Kept for backward compatibility with any reCAPTCHA callback wiring
-function onSubmit(token) {
-  document.getElementById('contact-form').submit();
+function onSubmit() {
+  form.submit();
 }
 window.onSubmit = onSubmit;
-
-/* ---------- Hero: mouse parallax (tilt + depth) ---------- */
-const hero = document.querySelector('.hero');
-const hvPanel = document.querySelector('.hv-panel');
-const orbs = document.querySelectorAll('.orb');
-const pills = document.querySelectorAll('.hv-pill');
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
-
-if (hero && finePointer && !prefersReduced) {
-  hero.addEventListener('mousemove', (e) => {
-    const r = hero.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;  // -0.5 .. 0.5
-    const py = (e.clientY - r.top) / r.height - 0.5;
-
-    if (hvPanel) {
-      hvPanel.style.transform =
-        `translate(-50%, -50%) rotateX(${8 - py * 10}deg) rotateY(${-12 + px * 14}deg)`;
-    }
-    orbs.forEach((orb, i) => {
-      const depth = (i + 1) * 12;
-      orb.style.transform = `translate(${px * depth}px, ${py * depth}px)`;
-    });
-    pills.forEach((pill, i) => {
-      const depth = (i + 1) * 8;
-      pill.style.transform = `translate(${px * depth}px, ${py * depth}px)`;
-    });
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    if (hvPanel) hvPanel.style.transform = 'translate(-50%, -50%) rotateX(8deg) rotateY(-12deg)';
-    orbs.forEach((orb) => { orb.style.transform = ''; });
-    pills.forEach((pill) => { pill.style.transform = ''; });
-  });
-}
-
-/* ---------- Hero: animated stat count-up ---------- */
-function animateCount(el) {
-  const target = parseFloat(el.dataset.count);
-  const decimals = parseInt(el.dataset.decimals || '0', 10);
-  const prefix = el.dataset.prefix || '';
-  const suffix = el.dataset.suffix || '';
-  const duration = 1400;
-  const start = performance.now();
-
-  function tick(now) {
-    const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-    const val = (target * eased).toFixed(decimals);
-    el.textContent = prefix + val + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-    else el.textContent = prefix + target.toFixed(decimals) + suffix;
-  }
-  requestAnimationFrame(tick);
-}
-
-const statEls = document.querySelectorAll('.hero-stats strong[data-count]');
-if (statEls.length) {
-  if (prefersReduced) {
-    statEls.forEach((el) => {
-      const d = parseInt(el.dataset.decimals || '0', 10);
-      el.textContent = (el.dataset.prefix || '') + parseFloat(el.dataset.count).toFixed(d) + (el.dataset.suffix || '');
-    });
-  } else if ('IntersectionObserver' in window) {
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { animateCount(entry.target); so.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    statEls.forEach((el) => so.observe(el));
-  } else {
-    statEls.forEach(animateCount);
-  }
-}
