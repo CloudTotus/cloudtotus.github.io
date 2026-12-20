@@ -3,394 +3,552 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CloudTotus | Empowering Your Digital Future</title>
-  <meta name="description" content="CloudTotus delivers expert DevOps, Cloud Infrastructure, Cost Management, and AI Services to optimize operations, reduce costs, and unlock innovation.">
-
+  <title>CloudTotus | DevOps, Cloud, Cost and AI consulting</title>
+  <meta name="description" content="CloudTotus is a consulting team for DevOps, cloud infrastructure, cloud cost management and AI services.">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" type="image/png" href="./public/logo/icon32.png">
+
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="button.css">
+  <link rel="stylesheet" href="transition.css">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- reCAPTCHA v3 (preserved) -->
+  <!-- reCAPTCHA v3 (unchanged) -->
   <script src="https://www.google.com/recaptcha/api.js?render=6LeBPdgrAAAAAGH4s-DRmxTmsozkCmHpmvVYsAQH"></script>
-
-  <!-- Umami analytics (preserved) -->
+  <!-- Umami analytics (unchanged) -->
   <script defer src="https://analytics2.cajuclc.com/script.js" data-website-id="dbaaac40-4074-4cf0-a102-f0fc9a183a11"></script>
+  <script defer src="menu.js"></script>
+  <script defer src="transition.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <!-- ============ NAVBAR ============ -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#top" class="nav-logo" aria-label="CloudTotus home">
-        <img src="./public/logo/cloudtotus_light_h.png" alt="CloudTotus">
+
+<header class="bar">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="#top" rel="home" class="home"><img src="./public/logo/cloudtotus_light_h.png" alt="CloudTotus" width="168" height="40"></a>
+    <a href="#services">Services</a>
+    <a href="#start">Start here</a>
+    <a href="#process">How we work</a>
+    <a href="#why">Why us</a>
+    <a href="#contact" data-ts-keep class="menu-cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. Opening -->
+  <section class="opening" id="top">
+    <div class="opening-copy">
+      <h1 class="title">Your cloud, <span class="title-turn">set up right.</span></h1>
+      <div class="opening-side">
+        <p class="context">CloudTotus helps companies ship faster, run reliable cloud infrastructure, cut wasted spend and put AI to work. Senior practitioners who deliver results, not just a plan.</p>
+        <div class="action">
+          <a class="ts-button" href="#contact">Book a consultation</a>
+          <a class="quiet-link" href="#start">Start with your problem</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="compare" data-compare>
+      <div class="stage" data-stage>
+        <!-- Before -->
+        <div class="state before">
+          <div class="st-head">
+            <span class="st-tag">Before</span>
+            <span class="st-env">production &middot; monthly view</span>
+          </div>
+          <div class="tiles">
+            <div class="tile t-bill">
+              <span class="t-label">Cloud bill, last 12 months</span>
+              <svg class="bars" viewBox="0 0 240 110" preserveAspectRatio="none" aria-hidden="true">
+                <line class="budget" x1="0" y1="52" x2="240" y2="52"/>
+                <rect x="4"   y="70" width="14" height="40"/><rect x="24"  y="66" width="14" height="44"/>
+                <rect x="44"  y="62" width="14" height="48"/><rect x="64"  y="58" width="14" height="52"/>
+                <rect x="84"  y="55" width="14" height="55"/><rect x="104" y="49" width="14" height="61"/>
+                <rect x="124" y="44" width="14" height="66"/><rect x="144" y="38" width="14" height="72"/>
+                <rect x="164" y="31" width="14" height="79"/><rect x="184" y="24" width="14" height="86"/>
+                <rect x="204" y="17" width="14" height="93"/><rect x="224" y="9"  width="14" height="101"/>
+              </svg>
+              <span class="t-value">Over budget since spring</span>
+            </div>
+            <div class="tile t-deploy">
+              <span class="t-label">Releases</span>
+              <span class="t-value">Twice a month</span>
+              <span class="t-sub">Manual, after hours</span>
+            </div>
+            <div class="tile t-servers">
+              <span class="t-label">Servers</span>
+              <div class="dots" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i>
+                <i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i>
+                <i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i>
+                <i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="t-sub">15 of 24 idle</span>
+            </div>
+            <div class="tile t-infra">
+              <span class="t-label">Infrastructure</span>
+              <span class="t-value">Built by hand</span>
+              <span class="t-sub">Nobody wants to touch it</span>
+            </div>
+            <div class="tile t-ai">
+              <span class="t-label">AI</span>
+              <span class="t-value">Pilot in a notebook</span>
+              <span class="t-sub">Never reached users</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="state after" aria-hidden="true">
+          <div class="st-head">
+            <span class="st-env">production &middot; monthly view</span>
+            <span class="st-tag">With CloudTotus</span>
+          </div>
+          <div class="tiles">
+            <div class="tile t-bill">
+              <span class="t-label">Cloud bill, last 12 months</span>
+              <svg class="bars" viewBox="0 0 240 110" preserveAspectRatio="none" aria-hidden="true">
+                <line class="budget" x1="0" y1="52" x2="240" y2="52"/>
+                <rect x="4"   y="70" width="14" height="40"/><rect x="24"  y="66" width="14" height="44"/>
+                <rect x="44"  y="62" width="14" height="48"/><rect x="64"  y="58" width="14" height="52"/>
+                <rect x="84"  y="64" width="14" height="46"/><rect x="104" y="70" width="14" height="40"/>
+                <rect x="124" y="74" width="14" height="36"/><rect x="144" y="76" width="14" height="34"/>
+                <rect x="164" y="77" width="14" height="33"/><rect x="184" y="76" width="14" height="34"/>
+                <rect x="204" y="78" width="14" height="32"/><rect x="224" y="77" width="14" height="33"/>
+              </svg>
+              <span class="t-value">Under budget, every month</span>
+            </div>
+            <div class="tile t-deploy">
+              <span class="t-label">Releases</span>
+              <span class="t-value">Every day</span>
+              <span class="t-sub">Automated pipeline</span>
+            </div>
+            <div class="tile t-servers">
+              <span class="t-label">Servers</span>
+              <div class="dots" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i>
+                <i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i>
+                <i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i>
+              </div>
+              <span class="t-sub">9 running, none idle</span>
+            </div>
+            <div class="tile t-infra">
+              <span class="t-label">Infrastructure</span>
+              <span class="t-value">Defined as code</span>
+              <span class="t-sub">Reviewed and repeatable</span>
+            </div>
+            <div class="tile t-ai">
+              <span class="t-label">AI</span>
+              <span class="t-value">Assistant in production</span>
+              <span class="t-sub">Used by the support team</span>
+            </div>
+          </div>
+        </div>
+
+        <span class="seam" aria-hidden="true"><span class="grip"></span></span>
+      </div>
+
+      <figcaption>
+        <label class="seam-control">
+          <span>Drag to compare</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </label>
+        <span class="sample-note">Illustrative example, not client data.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Proof strip: only facts from the current site -->
+  <section class="proof" aria-label="Why teams choose CloudTotus">
+    <p><b>Certified professionals</b> with enterprise experience</p>
+    <p><b>All major cloud providers</b> covered</p>
+    <p><b>Results tied to KPIs</b>, not just a plan</p>
+    <!-- Add approved client logos, certifications or a case study here when available. -->
+  </section>
+
+  <!-- 2. Statement -->
+  <section class="statement">
+    <p>We work on four things: how you <em class="k-blue">ship software</em>, where it <em class="k-green">runs</em>, what it <em class="k-amber">costs</em>, and what <em class="k-coral">AI</em> can do with it.</p>
+  </section>
+
+  <!-- 3. Start from the problem -->
+  <section class="problems" id="start">
+    <div class="problems-head">
+      <h2 class="heading">Start with the problem you have.</h2>
+      <p class="context">Pick one and we'll open the contact form with it already filled in.</p>
+    </div>
+    <div class="problem-grid">
+      <a class="problem" href="#contact" data-topic="devops">
+        <span class="p-name">Releases are slow and risky</span>
+        <span class="p-fix">DevOps: CI/CD pipelines and automation</span>
+        <svg class="p-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-menu">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#devops">DevOps</a></li>
-        <li><a href="#cloud">Cloud</a></li>
-        <li><a href="#cost">Cost</a></li>
-        <li><a href="#ai">AI</a></li>
-        <li><a href="#why">Why Us</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <a class="problem" href="#contact" data-topic="cost">
+        <span class="p-name">The cloud bill keeps growing</span>
+        <span class="p-fix">Cost Management: find and cut waste</span>
+        <svg class="p-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="problem" href="#contact" data-topic="cloud">
+        <span class="p-name">Infrastructure feels fragile</span>
+        <span class="p-fix">Cloud Infrastructure: secure and ready to scale</span>
+        <svg class="p-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="problem" href="#contact" data-topic="ai">
+        <span class="p-name">AI ideas never reach users</span>
+        <span class="p-fix">AI Services: GenAI that ships</span>
+        <svg class="p-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Services -->
+  <section class="services svc-story" id="services">
+    <div class="story" data-story>
+      <div class="story-pin">
+        <div class="story-left">
+          <h2 class="heading">What we do</h2>
+          <div class="story-names" aria-hidden="true">
+            <p class="story-name" data-on style="--c:#2563eb">DevOps</p>
+            <p class="story-name" style="--c:#0b7a54">Cloud Infrastructure</p>
+            <p class="story-name" style="--c:#9a5806">Cost Management</p>
+            <p class="story-name" style="--c:#b93f30">AI Services</p>
+          </div>
+          <div class="story-stage" aria-hidden="true">
+          <div class="story-demo" data-on style="--c:#2563eb;--t:#dbeafe;--d:#0f2e66">
+            <div class="demo d-devops">
+              <p class="d-cap">Sample pipeline run</p>
+              <div class="d-step" style="--i:0"><span>build</span><b><i></i></b><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></em></div>
+              <div class="d-step" style="--i:1"><span>test</span><b><i></i></b><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></em></div>
+              <div class="d-step" style="--i:2"><span>deploy</span><b><i></i></b><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></em></div>
+              <p class="d-done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg> Deployed to production</p>
+            </div>
+          </div>
+          <div class="story-demo" style="--c:#0b7a54;--t:#d1fae5;--d:#0b3b2c">
+            <div class="demo d-cloud">
+              <p class="d-cap">Sample environment</p>
+              <div class="d-grid"><span style="--i:0">network</span><span style="--i:1">compute</span><span style="--i:2">data</span><span style="--i:3">identity</span><span style="--i:4">backups</span><span style="--i:5">monitoring</span></div>
+              <p class="d-done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg> Defined as code and reviewed</p>
+            </div>
+          </div>
+          <div class="story-demo" style="--c:#9a5806;--t:#fef3c7;--d:#4a2c05">
+            <div class="demo d-cost">
+              <p class="d-cap">Sample: monthly spend against budget</p>
+              <div class="d-bars"><span class="d-budget"></span><i style="--from:60%;--to:58%;--i:0"></i><i style="--from:72%;--to:56%;--i:1"></i><i style="--from:80%;--to:52%;--i:2"></i><i style="--from:88%;--to:50%;--i:3"></i><i style="--from:95%;--to:47%;--i:4"></i><i style="--from:100%;--to:45%;--i:5"></i></div>
+              <p class="d-done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg> Back under budget</p>
+            </div>
+          </div>
+          <div class="story-demo" style="--c:#b93f30;--t:#fee2e2;--d:#4d1712">
+            <div class="demo d-ai">
+              <p class="d-cap">Sample conversation</p>
+              <p class="d-q">Which servers can we turn off at night?</p>
+              <p class="d-a"><span data-type="Six test servers are idle between 8pm and 7am. I can schedule them to stop overnight and start before your team logs in."></span></p>
+            </div>
+          </div>
+          </div>
+          <ol class="story-dots" aria-hidden="true"><li data-on></li><li></li><li></li><li></li></ol>
+        </div>
+        <div class="story-steps">
+          <article class="story-step" id="devops" data-on style="--c:#2563eb;--t:#dbeafe">
+            <h3>DevOps</h3>
+            <p class="story-line">Ship faster, with fewer surprises.</p>
+            <p>We implement CI/CD pipelines, automate tedious tasks and help your development and operations teams work as one, from first assessment to ongoing support.</p>
+            <ul class="svc-includes"><li>CI/CD</li><li>Infrastructure as code</li><li>Automation</li><li>Observability</li></ul>
+            <a class="ts-button ts-button-dark svc-cta" href="#contact" data-ask-topic="devops">Talk to us about DevOps</a>
+          </article>
+          <article class="story-step" id="cloud" style="--c:#0b7a54;--t:#d1fae5">
+            <h3>Cloud Infrastructure</h3>
+            <p class="story-line">Secure, fast and ready to grow.</p>
+            <p>We design, deploy and manage cloud environments with security and compliance best practices, across all major cloud providers.</p>
+            <ul class="svc-includes"><li>Architecture</li><li>Security</li><li>Compliance</li><li>Multi-cloud</li></ul>
+            <a class="ts-button ts-button-dark svc-cta" href="#contact" data-ask-topic="cloud">Talk to us about Cloud Infrastructure</a>
+          </article>
+          <article class="story-step" id="cost" style="--c:#9a5806;--t:#fef3c7">
+            <h3>Cost Management</h3>
+            <p class="story-line">Know where every dollar goes.</p>
+            <p>We find inefficiencies, put cost-saving strategies in place and use the right tools so you get full value from every cloud provider.</p>
+            <ul class="svc-includes"><li>FinOps</li><li>Rightsizing</li><li>Budgets and alerts</li><li>Savings plans</li></ul>
+            <a class="ts-button ts-button-dark svc-cta" href="#contact" data-ask-topic="cost">Talk to us about Cost Management</a>
+          </article>
+          <article class="story-step" id="ai" style="--c:#b93f30;--t:#fee2e2">
+            <h3>AI Services</h3>
+            <p class="story-line">AI that reaches real users.</p>
+            <p>We build intelligent automation, predictive analytics and GenAI solutions that improve decisions and efficiency across your organization.</p>
+            <ul class="svc-includes"><li>GenAI</li><li>Machine learning</li><li>Automation</li><li>Predictive analytics</li></ul>
+            <a class="ts-button ts-button-dark svc-cta" href="#contact" data-ask-topic="ai">Talk to us about AI Services</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Process -->
+  <section class="process" id="process">
+    <h2 class="heading">How an engagement runs</h2>
+    <div class="route" data-route>
+      <span class="route-track" aria-hidden="true"><span class="route-fill"></span></span>
+      <ol class="stops">
+        <li><span class="stop-pin"></span><h3>Assess</h3><p>We learn your goals, constraints and roadmap, and look at what you run today.</p></li>
+        <li><span class="stop-pin"></span><h3>Design</h3><p>We shape a plan around your context and agree on the KPIs that define success.</p></li>
+        <li><span class="stop-pin"></span><h3>Deliver</h3><p>Our certified people build it with your team, in your accounts.</p></li>
+        <li><span class="stop-pin"></span><h3>Enable</h3><p>Your team learns to run and change what we built.</p></li>
+        <li><span class="stop-pin"></span><h3>Improve</h3><p>We add governance and keep raising the value of the solution.</p></li>
+      </ol>
+    </div>
+    <div class="process-end"><p class="process-fact">Every engagement is tied back to the KPIs we agree on, with clear accountability for delivery.</p><a class="ts-button ts-button-dark" href="#contact">Book a consultation</a></div>
+  </section>
+
+  <!-- 7. Reveal -->
+  <section class="reveal-part">
+    <div class="reveal-copy">
+      <h2 class="heading">Less friction. More impact.</h2>
+      <div class="reveal-text">
+        <p class="context">Most cloud setups grow by accident: servers added by hand, scripts nobody remembers, copies of copies. We turn that into a clear platform with three layers your team can understand and change.</p>
+        <ul class="reveal-legend">
+          <li><b>Delivery:</b> build, test and deploy run automatically.</li>
+          <li><b>Platform:</b> network, compute and data defined as code.</li>
+          <li><b>Insight:</b> costs, alerts and AI you can see and act on.</li>
+        </ul>
+        <p class="reveal-hint">Keep scrolling to see the change.</p>
+      </div>
+    </div>
+    <div data-taste-shift="reveal" aria-hidden="true">
+      <div class="ts-scene">
+        <div class="ts-base">
+          <svg viewBox="0 0 1200 800" class="arch arch-messy">
+            <rect width="1200" height="800" fill="#1b2230"/>
+            <text x="40" y="60" class="arch-stamp">Before: grown by accident</text>
+            <g class="wires">
+              <path d="M180 170 C 520 60, 640 690, 1010 610"/>
+              <path d="M190 620 C 420 200, 820 760, 1000 180"/>
+              <path d="M600 110 C 240 420, 980 380, 590 700"/>
+              <path d="M150 400 C 520 520, 700 120, 1060 410"/>
+              <path d="M330 720 C 380 330, 860 640, 880 90"/>
+              <path d="M980 300 C 700 520, 420 140, 260 300"/>
+            </g>
+            <g class="boxes">
+              <rect x="110" y="120" width="160" height="96" rx="10"/><rect x="530" y="70" width="150" height="88" rx="10"/>
+              <rect x="940" y="130" width="160" height="96" rx="10"/><rect x="80" y="352" width="150" height="92" rx="10"/>
+              <rect x="980" y="360" width="160" height="96" rx="10"/><rect x="130" y="570" width="160" height="96" rx="10"/>
+              <rect x="530" y="650" width="150" height="88" rx="10"/><rect x="930" y="560" width="160" height="96" rx="10"/>
+              <rect x="470" y="330" width="250" height="130" rx="12" class="core"/>
+            </g>
+            <g class="tags">
+              <text x="190" y="175">vm-old-2</text><text x="605" y="121">cron?</text><text x="1020" y="185">test-final</text>
+              <text x="155" y="405">db-copy</text><text x="1060" y="415">idle x6</text><text x="210" y="625">manual.sh</text>
+              <text x="605" y="701">backup?</text><text x="1010" y="615">vm-temp</text><text x="595" y="402">monolith</text>
+            </g>
+          </svg>
+        </div>
+        <div class="ts-top">
+          <svg viewBox="0 0 1200 800" class="arch arch-clean">
+            <rect width="1200" height="800" fill="#0a2647"/>
+            <text x="40" y="60" class="arch-stamp">After: one clear platform</text>
+            <g class="lanes">
+              <rect x="90" y="90" width="1020" height="170" rx="16"/>
+              <rect x="90" y="320" width="1020" height="170" rx="16"/>
+              <rect x="90" y="550" width="1020" height="170" rx="16"/>
+            </g>
+            <g class="lane-names">
+              <text x="130" y="132">Delivery</text>
+              <text x="130" y="362">Platform</text>
+              <text x="130" y="592">Insight</text>
+            </g>
+            <g class="flow">
+              <path d="M385 195 H 975"/>
+              <path d="M385 425 H 975"/>
+              <path d="M385 655 H 975"/>
+              <path d="M680 230 V 390"/>
+              <path d="M680 460 V 620"/>
+            </g>
+            <g class="nodes">
+              <rect x="300" y="160" width="170" height="70" rx="10"/><rect x="595" y="160" width="170" height="70" rx="10"/><rect x="890" y="160" width="170" height="70" rx="10"/>
+              <rect x="300" y="390" width="170" height="70" rx="10"/><rect x="595" y="390" width="170" height="70" rx="10"/><rect x="890" y="390" width="170" height="70" rx="10"/>
+              <rect x="300" y="620" width="170" height="70" rx="10"/><rect x="595" y="620" width="170" height="70" rx="10"/><rect x="890" y="620" width="170" height="70" rx="10"/>
+            </g>
+            <g class="node-names">
+              <text x="385" y="203">build</text><text x="680" y="203">test</text><text x="975" y="203">deploy</text>
+              <text x="385" y="433">network</text><text x="680" y="433">compute</text><text x="975" y="433">data</text>
+              <text x="385" y="663">costs</text><text x="680" y="663">alerts</text><text x="975" y="663">AI</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Plan vs result -->
+  <section class="versus">
+    <div class="versus-head">
+      <h2 class="heading">A plan is not a result.</h2>
+      <p class="context">Many consulting projects end with a report. Ours end with working changes in your accounts.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Question</span></th>
+            <th scope="col">A report-only engagement</th>
+            <th scope="col" class="us">Working with CloudTotus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What you get at the end</th>
+            <td data-label="Report only">A document with recommendations</td>
+            <td class="us" data-label="With CloudTotus">Pipelines, infrastructure and alerts running in your accounts</td>
+          </tr>
+          <tr>
+            <th scope="row">Who does the work</th>
+            <td data-label="Report only">Your team, after the consultants leave</td>
+            <td class="us" data-label="With CloudTotus">Our certified people, together with your team</td>
+          </tr>
+          <tr>
+            <th scope="row">How success is measured</th>
+            <td data-label="Report only">Often not defined</td>
+            <td class="us" data-label="With CloudTotus">Against KPIs we agree on at the start</td>
+          </tr>
+          <tr>
+            <th scope="row">What happens next</th>
+            <td data-label="Report only">The plan waits for time and budget</td>
+            <td class="us" data-label="With CloudTotus">Your team is trained to run and change it</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. Why -->
+  <section class="why" id="why">
+    <h2 class="heading">Who you work with</h2>
+    <div class="why-text">
+      <p class="lead">Veteran enterprise practitioners who are completely devoted to your success.</p>
+      <p>Every business is unique, so we adapt our methodology to your goals, constraints and roadmap instead of handing you a template.</p>
+      <p>Our certified professionals deliver actionable results. Every engagement connects back to defined KPIs, so your cloud and AI work moves with the least friction and the most impact.</p>
+      <p>We take you from assessment through enablement, adding governance along the way and building a more resilient organization.</p>
+    </div>
+  </section>
+
+  <!-- 9. Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-side">
+      <h2 class="heading">Tell us what's in the way.</h2>
+      <p class="context">Contact us for a consultation and let's build your digital future, together. Two short steps, and we'll get back to you as soon as possible.</p>
+      <ul class="contact-points">
+        <li>Senior, certified practitioners</li>
+        <li>Methodology adapted to your goals and roadmap</li>
+        <li>Your data is never sold or shared</li>
       </ul>
     </div>
-  </nav>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-      <div class="grid-overlay"></div>
-    </div>
+    <!-- Form behavior unchanged: GET to n8n webhook, same field names, reCAPTCHA v3 -->
+    <form id="contact-form" class="contact-form" novalidate
+          action="https://n8n.cloudtot.us/webhook/c63ed714-d389-4ece-b41d-337875a6c880"
+          method="GET">
+      <p class="steps-label" aria-live="polite"><span data-step-label>Step 1 of 2</span><span class="steps-bar"><i data-step-fill></i></span></p>
 
-    <div class="hero-inner">
-      <!-- Left: copy -->
-      <div class="hero-copy">
-        <span class="hero-badge">☁ Cloud &amp; AI Consulting</span>
-        <h1 class="hero-title">
-          Empowering your
-          <span class="gradient-text rotator">
-            <span class="rotator-track" aria-hidden="true">
-              <span>digital future</span>
-              <span>cloud journey</span>
-              <span>AI strategy</span>
-              <span>digital future</span>
-            </span>
-          </span>
-        </h1>
-        <p class="hero-description">
-          Cutting-edge solutions across DevOps, Cloud Infrastructure, Cost Management, and AI.
-          Built to optimize operations, reduce costs, and unlock innovation.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Get Started <span class="arrow">→</span></a>
-          <a href="#services" class="btn btn-ghost">Explore Services</a>
-        </div>
-        <ul class="hero-stats">
-          <li><strong data-count="38" data-suffix="%">0%</strong><span>Avg. cost cut</span></li>
-          <li><strong data-count="99.99" data-suffix="%" data-decimals="2">0%</strong><span>Uptime</span></li>
-          <li><strong data-count="3" data-prefix="">0</strong><span>Major clouds</span></li>
-        </ul>
-      </div>
-
-      <!-- Right: animated cloud console visual -->
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hv-glow"></div>
-
-        <div class="hv-panel" data-tilt>
-          <div class="hv-head">
-            <span class="hv-dots"><i></i><i></i><i></i></span>
-            <span class="hv-title">CloudTotus · Console</span>
-            <span class="hv-live"><i></i> live</span>
-          </div>
-          <div class="hv-metrics">
-            <div class="hv-metric">
-              <span class="hv-label">Cloud spend</span>
-              <span class="hv-value down">↓ 38%</span>
-            </div>
-            <div class="hv-metric">
-              <span class="hv-label">Uptime</span>
-              <span class="hv-value up">99.99%</span>
-            </div>
-            <div class="hv-metric">
-              <span class="hv-label">Deploys / wk</span>
-              <span class="hv-value">1,284</span>
-            </div>
-          </div>
-          <div class="hv-chart">
-            <span style="--h:42%"></span>
-            <span style="--h:64%"></span>
-            <span style="--h:38%"></span>
-            <span style="--h:78%"></span>
-            <span style="--h:54%"></span>
-            <span style="--h:88%"></span>
-            <span style="--h:70%"></span>
-            <span style="--h:96%"></span>
-          </div>
-          <div class="hv-chart-caption">
-            <span>Optimized &amp; automated</span>
-            <span class="hv-trend">▲ healthy</span>
+      <fieldset class="step" data-step="1">
+        <legend class="sr-only">Your request</legend>
+        <div class="field full">
+          <span class="field-label" id="topic-label">What do you need help with?</span>
+          <div class="topics" role="group" aria-labelledby="topic-label">
+            <button type="button" class="topic" data-topic="devops" aria-pressed="false">DevOps</button>
+            <button type="button" class="topic" data-topic="cloud" aria-pressed="false">Cloud Infrastructure</button>
+            <button type="button" class="topic" data-topic="cost" aria-pressed="false">Cost Management</button>
+            <button type="button" class="topic" data-topic="ai" aria-pressed="false">AI Services</button>
           </div>
         </div>
-
-        <!-- Floating service pills -->
-        <div class="hv-pill hv-pill-1" data-float><img src="./public/devops.svg" alt=""><span>DevOps</span></div>
-        <div class="hv-pill hv-pill-2" data-float><img src="./public/cloud.svg" alt=""><span>Cloud</span></div>
-        <div class="hv-pill hv-pill-3" data-float><img src="./public/money-saving.svg" alt=""><span>Cost</span></div>
-        <div class="hv-pill hv-pill-4" data-float><img src="./public/ai-services.svg" alt=""><span>AI</span></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ SERVICES OVERVIEW ============ -->
-  <section class="services-overview" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">What we do</span>
-        <h2>Solutions built for scale</h2>
-        <p>Four core practices that take you from assessment to enablement, and keep delivering value over time.</p>
-      </div>
-      <div class="cards-grid">
-        <a href="#devops" class="feature-card reveal accent-blue">
-          <span class="fc-index">01</span>
-          <div class="card-icon"><img src="./public/devops.svg" alt="" loading="lazy"></div>
-          <h3>DevOps</h3>
-          <p>Robust CI/CD pipelines, automation, and seamless dev and ops collaboration.</p>
-          <span class="card-link">Learn more <i>→</i></span>
-        </a>
-        <a href="#cloud" class="feature-card reveal accent-green">
-          <span class="fc-index">02</span>
-          <div class="card-icon"><img src="./public/cloud.svg" alt="" loading="lazy"></div>
-          <h3>Cloud Infrastructure</h3>
-          <p>Design, deploy, and scale secure, high-performance cloud environments.</p>
-          <span class="card-link">Learn more <i>→</i></span>
-        </a>
-        <a href="#cost" class="feature-card reveal accent-amber">
-          <span class="fc-index">03</span>
-          <div class="card-icon"><img src="./public/money-saving.svg" alt="" loading="lazy"></div>
-          <h3>Cost Management</h3>
-          <p>Full visibility and optimization to maximize value from your cloud spend.</p>
-          <span class="card-link">Learn more <i>→</i></span>
-        </a>
-        <a href="#ai" class="feature-card reveal accent-pink">
-          <span class="fc-index">04</span>
-          <div class="card-icon"><img src="./public/ai-services.svg" alt="" loading="lazy"></div>
-          <h3>AI Services</h3>
-          <p>GenAI, intelligent automation, and predictive analytics for transformation.</p>
-          <span class="card-link">Learn more <i>→</i></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DETAIL SECTIONS ============ -->
-  <section id="devops" class="feature-row acc-blue">
-    <div class="container feature-inner">
-      <div class="feature-media reveal">
-        <span class="media-blob"></span>
-        <img src="./public/devops.svg" alt="DevOps" loading="lazy">
-      </div>
-      <div class="feature-text reveal">
-        <span class="eyebrow">DevOps</span>
-        <h2>Streamline Your Development Lifecycle</h2>
-        <p>Accelerate your innovation and deliver high-quality software faster with our comprehensive DevOps services.</p>
-        <p>We help you implement robust CI/CD pipelines, automate tedious tasks, and foster seamless collaboration between your development and operations teams.</p>
-        <p>From initial assessment to full-scale implementation and ongoing support, CloudTotus empowers you to achieve continuous integration and continuous delivery with confidence.</p>
-        <div class="tag-row">
-          <span>CI/CD</span><span>Infrastructure as Code</span><span>Automation</span><span>Observability</span>
+        <div class="field full">
+          <label for="message">How can we support you <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="A sentence or two is enough" required></textarea>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cloud" class="feature-row alt acc-green">
-    <div class="container feature-inner reverse">
-      <div class="feature-media reveal">
-        <span class="media-blob"></span>
-        <img src="cloud-large.svg" alt="Cloud Infrastructure" loading="lazy">
-      </div>
-      <div class="feature-text reveal">
-        <span class="eyebrow">Cloud Infrastructure</span>
-        <h2>Design, Deploy, and Scale with Confidence</h2>
-        <p>CloudTotus provides expert cloud infrastructure services to help you design, deploy, and manage scalable, secure, and high-performance cloud environments.</p>
-        <p>We architect robust solutions, implement best practices for security and compliance, and ensure your infrastructure can scale seamlessly with your business growth across all major cloud providers.</p>
-        <div class="tag-row">
-          <span>Multi-cloud</span><span>Security</span><span>Scalability</span><span>High availability</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cost" class="feature-row acc-amber">
-    <div class="container feature-inner">
-      <div class="feature-media reveal">
-        <span class="media-blob"></span>
-        <img src="./public/money-saving.svg" alt="Cost Management" loading="lazy">
-      </div>
-      <div class="feature-text reveal">
-        <span class="eyebrow">Cost Management</span>
-        <h2>Optimize Your Spend, Maximize Your Value</h2>
-        <p>CloudTotus provides expert cloud infrastructure cost management services to help you gain complete visibility, control, and optimization over your cloud spending.</p>
-        <p>We identify inefficiencies, implement cost-saving strategies, and leverage the latest tools to ensure you're getting the most value from your cloud investments across all major providers.</p>
-        <div class="tag-row">
-          <span>FinOps</span><span>Rightsizing</span><span>Budget alerts</span><span>Savings plans</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ai" class="feature-row alt acc-pink">
-    <div class="container feature-inner reverse">
-      <div class="feature-media reveal">
-        <span class="media-blob"></span>
-        <img src="./public/ai-services.svg" alt="AI Services" loading="lazy">
-      </div>
-      <div class="feature-text reveal">
-        <span class="eyebrow">AI Services</span>
-        <h2>Transform Your Business with GenAI</h2>
-        <p>CloudTotus provides cutting-edge AI services to help you harness the power of artificial intelligence and machine learning for your business transformation.</p>
-        <p>We implement intelligent automation, predictive analytics, and AI-driven solutions that enhance decision-making, improve efficiency, and unlock new opportunities for innovation across your organization.</p>
-        <div class="tag-row">
-          <span>GenAI</span><span>Machine learning</span><span>Automation</span><span>Predictive analytics</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY US ============ -->
-  <section id="why" class="why-section">
-    <div class="why-bg" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-head light reveal">
-        <span class="eyebrow">Why CloudTotus</span>
-        <h2>Veteran practitioners, devoted to your success</h2>
-      </div>
-      <div class="why-grid">
-        <div class="why-card reveal acc-blue">
-          <div class="why-num">01</div>
-          <h3>Enterprise experience</h3>
-          <p>We bring the experience of veteran enterprise practitioners and adapt our methodology to your goals, constraints, and roadmap, because every business is unique.</p>
-        </div>
-        <div class="why-card reveal acc-green">
-          <div class="why-num">02</div>
-          <h3>Actionable results</h3>
-          <p>Our certified professionals deliver results, not just a plan. We connect every engagement back to defined KPIs with accountability in our delivery.</p>
-        </div>
-        <div class="why-card reveal acc-pink">
-          <div class="why-num">03</div>
-          <h3>Progressive value</h3>
-          <p>From assessment through enablement, we progressively drive value by adding governance and building a more resilient organization at every step.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="contact-section">
-    <div class="container">
-      <div class="contact-grid">
-        <aside class="contact-aside reveal">
-          <span class="eyebrow">Get in touch</span>
-          <h2>Ready to take your business higher?</h2>
-          <p>Discover how CloudTotus can empower your organization to achieve its full potential. Contact us today for a consultation and let's build your digital future, together.</p>
-          <ul class="contact-perks">
-            <li><span class="cp-ic">✓</span> Free, no-obligation consultation</li>
-            <li><span class="cp-ic">✓</span> Tailored to your goals and roadmap</li>
-            <li><span class="cp-ic">✓</span> Senior practitioners, not junior handoffs</li>
-          </ul>
-          <div class="contact-resp"><span class="cr-dot"></span> We typically reply within 1 business day</div>
-        </aside>
-
-        <!-- Form behavior preserved: GET to n8n webhook, same field names, reCAPTCHA v3 -->
-        <form id="contact-form" class="contact-form reveal"
-              action="https://n8n.cloudtot.us/webhook/c63ed714-d389-4ece-b41d-337875a6c880"
-              method="GET">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="firstname">First name <span>*</span></label>
-              <input id="firstname" type="text" name="firstname" placeholder="Enter your first name" required>
-            </div>
-            <div class="form-group">
-              <label for="lastname">Last name <span>*</span></label>
-              <input id="lastname" type="text" name="lastname" placeholder="Enter your last name" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Business email <span>*</span></label>
-              <input id="email" type="email" name="email" placeholder="you@company.com" required>
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone number <span>*</span></label>
-              <input id="phone" type="tel" name="phone" placeholder="Enter your phone number" required>
-            </div>
-            <div class="form-group">
-              <label for="companyname">Company <span>*</span></label>
-              <input id="companyname" type="text" name="companyname" placeholder="Where do you work?" required>
-            </div>
-            <div class="form-group">
-              <label for="jobposition">Position <span>*</span></label>
-              <input id="jobposition" type="text" name="jobposition" placeholder="What is your job position?" required>
-            </div>
-            <div class="form-group">
-              <label for="companysize">Company size</label>
-              <select id="companysize" name="companysize">
-                <option value="" disabled selected>Select...</option>
-                <option value="1-10">1 to 10</option>
-                <option value="11-50">11 to 50</option>
-                <option value="51-200">51 to 200</option>
-                <option value="201-1000">201 to 1000</option>
-                <option value="1000+">1000+</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="country">Country <span>*</span></label>
-              <input id="country" type="text" name="country" placeholder="United States" required>
-            </div>
-            <div class="form-group full-width">
-              <label for="message">How can we support you <span>*</span></label>
-              <textarea id="message" name="message" placeholder="Please describe how we can support you" rows="5" required></textarea>
-            </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstname">First name <span aria-hidden="true">*</span></label>
+            <input id="firstname" type="text" name="firstname" autocomplete="given-name" required>
           </div>
-          <div class="form-footer">
-            <p class="privacy-text">By submitting this form, you agree to our
-              <button type="button" class="privacy-link" onclick="showPrivacy()">Privacy Policy</button>.
-            </p>
-            <button type="button" class="btn btn-primary submit-btn" onclick="submitForm()">Talk to us <span class="arrow">→</span></button>
+          <div class="field">
+            <label for="lastname">Last name <span aria-hidden="true">*</span></label>
+            <input id="lastname" type="text" name="lastname" autocomplete="family-name" required>
           </div>
-        </form>
-      </div>
-    </div>
+          <div class="field full">
+            <label for="email">Business email <span aria-hidden="true">*</span></label>
+            <input id="email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button type="button" class="ts-button ts-button-dark" data-next>Continue</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend class="sr-only">About your company</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="companyname">Company <span aria-hidden="true">*</span></label>
+            <input id="companyname" type="text" name="companyname" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="jobposition">Position <span aria-hidden="true">*</span></label>
+            <input id="jobposition" type="text" name="jobposition" autocomplete="organization-title" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+            <input id="phone" type="tel" name="phone" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="country">Country <span aria-hidden="true">*</span></label>
+            <input id="country" type="text" name="country" autocomplete="country-name" placeholder="United States" required>
+          </div>
+          <div class="field full">
+            <label for="companysize">Company size</label>
+            <select id="companysize" name="companysize">
+              <option value="" selected>Select...</option>
+              <option value="1-10">1 to 10</option>
+              <option value="11-50">11 to 50</option>
+              <option value="51-200">51 to 200</option>
+              <option value="201-1000">201 to 1000</option>
+              <option value="1000+">1000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button type="button" class="ts-button ts-button-dark" data-send onclick="submitForm()">Send message</button>
+          <button type="button" class="link-button" data-back>Back</button>
+        </div>
+        <p class="terms">By submitting this form, you agree to our <button type="button" class="link-button" onclick="showPrivacy()">Privacy Policy</button>.</p>
+        <p class="form-error" data-error role="alert" hidden></p>
+      </fieldset>
+    </form>
   </section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="./public/logo/cloudtotus_light_h.png" alt="CloudTotus">
-        <p>Empowering your digital future with Cloud &amp; AI expertise.</p>
-      </div>
-      <nav class="footer-links" aria-label="Footer">
-        <div>
-          <h4>Services</h4>
-          <a href="#devops">DevOps</a>
-          <a href="#cloud">Cloud Infrastructure</a>
-          <a href="#cost">Cost Management</a>
-          <a href="#ai">AI Services</a>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <a href="#why">Why Us</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 CloudTotus. All rights reserved.</p>
-    </div>
-  </footer>
+</main>
 
-  <!-- ============ PRIVACY MODAL ============ -->
-  <div id="privacy-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closePrivacy()" aria-label="Close">&times;</button>
-      <h2 id="privacy-title">Privacy Policy</h2>
-      <p>We will use your contact information solely to respond to your inquiry and provide you with information about our services.</p>
-      <p>We do not sell, share, or distribute your personal data to third parties.</p>
-      <button onclick="closePrivacy()" class="btn btn-primary modal-btn">Close</button>
-    </div>
+<a class="sticky-cta" href="#contact" data-sticky-cta>Book a consultation</a>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <img src="./public/logo/cloudtotus_light_h.png" alt="CloudTotus" width="168" height="40">
+    <p>Empowering your digital future.</p>
+    <nav aria-label="Footer">
+      <a href="#devops">DevOps</a>
+      <a href="#cloud">Cloud Infrastructure</a>
+      <a href="#cost">Cost Management</a>
+      <a href="#ai">AI Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+  <p class="copy">&copy; 2026 CloudTotus. All rights reserved.</p>
+</footer>
 
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+<dialog id="privacy-modal" class="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy Policy</h2>
+  <p>We will use your contact information solely to respond to your inquiry and provide you with information about our services.</p>
+  <p>We do not sell, share, or distribute your personal data to third parties.</p>
+  <button type="button" class="ts-button ts-button-dark" onclick="closePrivacy()">Close</button>
+</dialog>
 
-  <script src="script.js"></script>
 </body>
 </html>
